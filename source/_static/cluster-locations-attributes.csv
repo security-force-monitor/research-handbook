@@ -7,8 +7,8 @@ Attribute label , Status , Data type , Key name
 `location:humane_id:qa` , optional , string , n/a
 `name:annotation` , required , string , ``:annotation/name``
 `origin:location` , required , string , ``:location/origin``
-`origin_id:location` , required , string , ``:location/origin-id``
 `geo_type:qa` , optional , string , ``:location/geo-type``
+`origin_id:location` , required , string , ``:location/origin-id``
 `country:annotation` , optional , string , ``:annotation/country``
 `geometry:ref:entity` , required , string<->uuid , ``:location/geo-feature:ref``
 `location:explicit_parent:annotation` ,  optional ,  string , ``:annotation/location:explicit-parent``
