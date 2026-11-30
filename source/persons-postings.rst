@@ -1,7 +1,7 @@
 Posting
 #######
 
-The :ref:`posting` claim type holds information about a person's career. It first defines a relationships between a :ref:`person` and a :ref:`unit`, and can be used to further describe the role the person has in the unit ("Commander", "Chief of Staff", etc.), the rank they hold at the time of the posting, and any title they may hold at the time of a posting. Usually, a :ref:`person` has a single :ref:`posting` at any one time. However, there are cases where one :ref:`person` holds more than one :ref:posting` simultaneously.
+The :ref:`posting` claim type holds information about a person's career. It first defines a relationship between a :ref:`person` and a :ref:`unit`, and can be used to further describe the role the person has in the unit ("Commander", "Chief of Staff", etc.), the rank they hold at the time of the posting, and any title they may hold at the time of a posting. Usually, a :ref:`person` has a single :ref:`posting` at any one time. However, there are cases where one :ref:`person` holds more than one :ref:`posting` simultaneously.
 
 In rare instances a :ref:`person` holding multiple postings simultaneously may technically be their own superior (or conversely their own subordinate). This means they hold one :ref:`posting` in a :ref:`unit` which has a :ref:`relation` with a :ref:`relation:related_unit_classes:assertion` of ``command`` to another :ref:`unit` that the :ref:`person` also has a :ref:`posting`. For example a president of a country may also serve as the minister of defense which is subordinate to the president, technically making them their own superior (or subordinate).
 
@@ -173,7 +173,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -527,7 +527,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-Ranks for security forces are usually established in law or policy or listed on websites of security forces themselves. Best practice is to find this citation first and then use this contextual citation for any other citation referencing a rank with an abbreviation, such as "Lt. Col." for Lieutenant Colonel. In some countries ranks are refenced with a dash "-" rather than a space between words. Generally, SFM aims to avoid entering dashes or other additional punctuation into data and thus would enter ``Brigadier General`` rather than ``Brigadier-General``.
+Ranks for security forces are usually established in law or policy or listed on websites of security forces themselves. Best practice is to find this citation first and then use this contextual citation for any other citation referencing a rank with an abbreviation, such as "Lt. Col." for Lieutenant Colonel. In some countries ranks are referenced with a dash "-" rather than a space between words. Generally, SFM aims to avoid entering dashes or other additional punctuation into data and thus would enter ``Brigadier General`` rather than ``Brigadier-General``.
 
 
 first_precise:range
@@ -682,7 +682,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -706,7 +706,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -716,7 +716,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

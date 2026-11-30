@@ -1,7 +1,7 @@
 Relation
 ########
 
-The :ref:`relation` claim type describes how a :ref:`unit` relates to another :ref:`unit`. This can be used to model a hierarchical "tree" where one :ref:`unit` is subordinate to another, or it can also be used to model joint-task force or other multi-unit grouping where the grouping is comprised of members from multiple different units.
+The :ref:`relation` claim type describes how a :ref:`unit` relates to another :ref:`unit`. This can be used to model a hierarchical "tree" where one :ref:`unit` is subordinate to another, or it can also be used to model joint task force or other multi-unit grouping where the grouping is comprised of members from multiple different units.
 
 Relation: Summary of claim attributes
 *************************************
@@ -55,8 +55,9 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-Entering ``relation`` defines the claim and defines the relevant fields to be used in further data entry about a :ref:relation. For quality assurance purposes, entering ``relation`` should create an error if there is any entry for fields tied to other claim types, such as :ref:`unit` or :ref:`positioning`.
+Entering ``relation`` defines the claim and defines the relevant fields to be used in further data entry about a :ref:`relation`. For quality assurance purposes, entering ``relation`` should create an error if there is any entry for fields tied to other claim types, such as :ref:`unit` or :ref:`positioning`.
 
+.. _relation-status-meta:
 
 status:meta
 ===========
@@ -93,7 +94,7 @@ Claims are marked ``accepted`` when all of the data can be entered in accordance
 
 .. admonition:: Example
 
-    Citations reference a unit 757 Light Infantry Battalion in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this unit. Further citations establish a general numbering practice of the army which provides further evidence that no such battalion exists. The ``unit`` and other claims related to the 757 Light Infantry Battalion should still be entered into the dataset, flagged with ``status:meta`` of the ``conflict``, and have the status fully explained in a ``public_notes:meta``.
+    Citations reference a unit 757 Light Infantry Battalion in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this unit. Further citations establish a general numbering practice of the army which provides further evidence that no such battalion exists. The ``unit`` and other claims related to the 757 Light Infantry Battalion should still be entered into the dataset, flagged with :ref:`status:meta <relation-status-meta>` of ``conflict``, and have the status fully explained in a :ref:`public_notes:meta <relation-public-notes>`.
 
 If the data itself cannot be brought into the SFM standard the flag ``issue`` should be used. Finally, if the current citations cannot establish whether a claim should be flagged as ``accepted`` or ``conflict`` then the flag ``work_needed`` should be used as additional research is needed.
 
@@ -173,7 +174,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32-character code assigned to citation(s) evidencing the claim.
+A unique 32-character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -200,7 +201,7 @@ Guidance on use
 
 Every claim must have at least one citation to evidence the data in the claim. When two or more citations are needed to evidence a claim then a corresponding explanatory note should be entered in the :ref:`public_notes:meta <relation-public-notes>` field. This field is for the Universally Unique Identifier (UUID) for each citation, found in the :ref:`source:access_point_id:admin` field in the Sources sheet. When multiple citations are needed every UUID should be semi-colon separated.
 
-.. _unit-about-entity:
+.. _relation-about-entity:
 
 about_entity:ref:claim
 ======================
@@ -285,7 +286,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <unit-about-entity>` which combines the various elements of the claim into a single text field. This field can be manually added by a researcher or automatically populated by the system after import.
+This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <relation-about-entity>` which combines the various elements of the claim into a single text field. This field can be manually added by a researcher or automatically populated by the system after import.
 
 
 relation:unit:refs:assertion
@@ -343,7 +344,7 @@ This attribute is optional.
 Key name
 ~~~~~~~~
 
-``:assertion/relation:unit:refs``
+n/a
 
 Example of use
 ~~~~~~~~~~~~~~
@@ -389,7 +390,7 @@ Guidance on use
 
 We use this field to define the nature of the relationship between the :ref:`unit` that is the subject of the claim (as described in :ref:`relation:unit:refs:assertion`) and the other :ref:`unit` described in :ref:`relation:related_unit:refs:assertion`. There are only two values that can be used by the researcher in this attribute:
 
- - ``child-of`` to define a hierarchic relationship. The unit specified in :ref:`relation:unit:refs:assertion` is the parent of the unit in :ref:`relation:related_unit:refs:assertion`.
+ - ``child-of`` to define a hierarchic relationship. The unit specified in :ref:`relation:unit:refs:assertion` is the child of the unit in :ref:`relation:related_unit:refs:assertion`.
  - ``member-of`` to define a membership relationship. The unit specified in :ref:`relation:unit:refs:assertion` has some personnel who are members of the unit noted in :ref:`relation:related_unit:refs:assertion`.
 
 A ``member-of`` :ref:`relation` is used to capture instances where personnel of one unit become personnel of another unit, such as a joint task force or peacekeeping mission, that has a distinct chain of command and geographic footprint. This is important to capture in the data model as the personnel in joint task force or peacekeeping mission are no longer under the command of their "home" unit or at the minimum have an altered :ref:`relation` with their "home" chain of command.
@@ -454,7 +455,7 @@ This attribute is optional.
 Key name
 ~~~~~~~~
 
-``:assertion/relation:related-unit:refs``
+n/a
 
 Example of use
 ~~~~~~~~~~~~~~
@@ -504,7 +505,7 @@ The ``class`` entry in this field is exclusively used for modeling the different
 
 .. admonition:: Example
 
-    The ``Philippine Military Academy`` and ``Philippine National Police Academy`` enroll students every year into a formal academic program to train them as officers. These cohorts are organized into "classes" named after the year that they will graduate, such as "Class of 1998". To model this we create a :ref:`unit` ``Class of 1998 (Philippine National Police Academy)`` which has a :ref:`relation` with ``Philippine National Police Academy`` where :ref:`relation:related_unit_classes:assertion` is ``class``. The ``Defense Services Academy`` in Myanmar enroll students every year via cohorts organized into numbered "intakes", such as "Intake 30". Similar to the example above, we create ``Intake 30 (Defense Services Academy)`` which has a :ref:`relation` with ``Defense Services Academy`` where :ref:`relation:related_unit_classes:assertion` is ``class``.
+    The ``Philippine Military Academy`` and ``Philippine National Police Academy`` enroll students every year into a formal academic program to train them as officers. These cohorts are organized into "classes" named after the year that they will graduate, such as "Class of 1998". To model this we create a :ref:`unit` ``Class of 1998 (Philippine National Police Academy)`` which has a :ref:`relation` with ``Philippine National Police Academy`` where :ref:`relation:related_unit_classes:assertion` is ``class``. The ``Defense Services Academy`` in Myanmar enrolls students every year via cohorts organized into numbered "intakes", such as "Intake 30". Similar to the example above, we create ``Intake 30 (Defense Services Academy)`` which has a :ref:`relation` with ``Defense Services Academy`` where :ref:`relation:related_unit_classes:assertion` is ``class``.
 
 ``administrative`` relationships exist where a formal, non-command relationship exists between units, or where an administrative description is more accurate of the relationship between two units.
 
@@ -665,7 +666,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -689,7 +690,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -699,7 +700,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

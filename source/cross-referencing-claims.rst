@@ -5,7 +5,7 @@ Creating a vast structured dataset allows us to use the data itself as a cross-r
 
 Cross-referencing is core to our approach because we do not grade one :ref:`publication` as any better than any other :ref:`publication`. In our experience official government sources have referenced non-existent geography, misidentified senior military commanders and contained other errors. This does not make them "low confidence" or "untrustworthy" sources of information, and that same principle applies to every other :ref:`publication` (some of which have also contained similar types of errors).
 
-The Montior's data structure allows for a range of cross-referencing. This could be something simple, such as comparing units or persons to one another, to more complex analysis bringing together multiple types of claims to resolve conflicts. A public note should always accompany any cross-referencing analysis, and the various citations used in that cross-referencing should also be listed in the citation field for the claim. Some examples below show how cross-referencing data can be used to determine when claims are should be coded as ``conflict``.
+The Monitor's data structure allows for a range of cross-referencing. This could be something simple, such as comparing units or persons to one another, to more complex analysis bringing together multiple types of claims to resolve conflicts. A public note should always accompany any cross-referencing analysis, and the various citations used in that cross-referencing should also be listed in the citation field for the claim. Some examples below show how cross-referencing data can be used to determine when claims should be coded as ``conflict``.
 
 .. admonition:: Example: Incorrect Commander
 
@@ -13,7 +13,7 @@ The Montior's data structure allows for a range of cross-referencing. This could
 
 .. admonition:: Example: Commander Too Senior
 
-    A common issue is when a senior commander is identified as the "commander" of a low-level unit. Usually this means that they are ultimately in charge of the unit, but not the actual commander of the low-level unit. For example, a citation states that ``Major General`` ``John Smith`` was commander of ``22 Battalion``. Cross-referencing the postings of other major generals allows us to see that other citations evidence major generals in country command divisions, which command brigades, which in turn command battalions. Claims for other postings evidence that brigades are usually commanded by brigadier generals (a lower rank than Major General), and battalions are commanded by colonels (a lower rank than brigadier general). As a result, the claim could coded as ``conflict``.
+    A common issue is when a senior commander is identified as the "commander" of a low-level unit. Usually this means that they are ultimately in charge of the unit, but not the actual commander of the low-level unit. For example, a citation states that ``Major General`` ``John Smith`` was commander of ``22 Battalion``. Cross-referencing the postings of other major generals allows us to see that other citations evidence major generals in country command divisions, which command brigades, which in turn command battalions. Claims for other postings evidence that brigades are usually commanded by brigadier generals (a lower rank than Major General), and battalions are commanded by colonels (a lower rank than brigadier general). As a result, the claim could be coded as ``conflict``.
 
 .. admonition:: Example: Typo in Unit Name
 

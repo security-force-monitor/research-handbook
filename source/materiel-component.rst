@@ -9,7 +9,7 @@ The :ref:`component` claim type captures how :ref:`materiel` may include other :
 
 
 Component: Summary of claim attributes 
-***********************************
+**************************************
 
 The table below summarizes the following dimensions of :ref:`component` claims:
 
@@ -24,7 +24,7 @@ The table below summarizes the following dimensions of :ref:`component` claims:
 
 
 Component: Details of claim attributes
-***********************************
+**************************************
 
 This section contains further information about each attribute, including descriptions, examples of use, and Guidance on use.
 
@@ -173,7 +173,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -199,6 +199,41 @@ Guidance on use
 ~~~~~~~~~~~~~~~
 
 Every claim must have at least one citation to evidence the data in the claim. When two or more citations are needed to evidence a claim then a corresponding explanatory note should be entered in the :ref:`public_notes:meta <component-public-notes>` field. This field is for the Universally Unique Identifier (UUID) for each citation, found in the :ref:`source:access_point_id:admin` field in the Sources sheet. When multiple citations are needed every UUID should be semi-colon separated.
+
+
+external_id
+===========
+
+Description
+~~~~~~~~~~~
+
+A number, UUID or other form of identification given to the component by an external party.
+
+Attribute type
+~~~~~~~~~~~~~~
+
+Text string.
+
+Status
+~~~~~~
+
+This is a draft field.
+
+Key name
+~~~~~~~~
+
+n/a
+
+Example of use
+~~~~~~~~~~~~~~
+
+n/a
+
+Guidance on use
+~~~~~~~~~~~~~~~
+
+This field is intended to capture any external id given to the component.
+
 
 .. _component-about-entity:
 
@@ -437,7 +472,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This field provides a human readable counterpart to the :ref:`component:aggregate_materiel:refs:assertion` field. This field can be manually added by a researcher or automatically populated by the system after import. Best practice for this field is to use the :ref:`name:annotation <materiel-name-annotation>` of the :ref:`materiel` in the :ref:`component:aggregate_materiel:refs:assertio` field.
+This field provides a human readable counterpart to the :ref:`component:aggregate_materiel:refs:assertion` field. This field can be manually added by a researcher or automatically populated by the system after import. Best practice for this field is to use the :ref:`name:annotation <materiel-name-annotation>` of the :ref:`materiel` in the :ref:`component:aggregate_materiel:refs:assertion` field.
 
 
 first_precise:range
@@ -592,7 +627,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -616,7 +651,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -626,7 +661,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

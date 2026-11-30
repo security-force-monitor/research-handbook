@@ -5,7 +5,7 @@ Equipment
 
    This is a draft claim field set currently in development. The format described in this documentation is a proposed format which may change with further research and development.
 
-The :ref:`equipment` claim type describes links a :ref:`unit` to the :ref:`materiel` it uses.
+The :ref:`equipment` claim type links a :ref:`unit` to the :ref:`materiel` it uses.
 
 
 Equipment: Summary of claim attributes 
@@ -173,7 +173,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -441,7 +441,7 @@ This field provides a human readable counterpart to the :ref:`equipment:related_
 
 
 equipment:id:assertion
-=====================
+======================
 
 Description
 ~~~~~~~~~~~
@@ -660,7 +660,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -684,7 +684,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -694,7 +694,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

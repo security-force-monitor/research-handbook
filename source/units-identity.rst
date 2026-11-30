@@ -3,7 +3,7 @@ Unit
 
 A :ref:`unit` claim type contains information about the identity of the :ref:`unit`, such as its name, aliases, classification, the country in which it operates, and the duration of its existence.
 
-Unit Identity: Summary of claim attributes 
+Unit Identity: Summary of claim attributes
 ******************************************
 
 The table below summarizes the following dimensions of :ref:`unit` claims:
@@ -94,7 +94,7 @@ Claims are marked ``accepted`` when all of the data can be entered in accordance
 
 .. admonition:: Example
 
-    Citations reference a unit 757 Light Infantry Battalion in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this unit. Further citations establish a general numbering practice of the army which provides further evidence that no such battalion exists. The :ref:`unit` and other claims related to the 757 Light Infantry Battalion should still be entered into the dataset, flagged with :ref:`status:meta <unit-status-meta>` of the ``conflict``, and have the status fully explained in a :ref:`public_notes:meta <unit-public-notes-meta>`.
+    Citations reference a unit 757 Light Infantry Battalion in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this unit. Further citations establish a general numbering practice of the army which provides further evidence that no such battalion exists. The :ref:`unit` and other claims related to the 757 Light Infantry Battalion should still be entered into the dataset, flagged with :ref:`status:meta <unit-status-meta>` ``conflict``, and have the status fully explained in a :ref:`public_notes:meta <unit-public-notes-meta>`.
 
 If the data itself cannot be brought into the SFM standard the flag ``issue`` should be used. Finally, if the current citations cannot establish whether a claim should be flagged as ``accepted`` or ``conflict`` then the flag ``work_needed`` should be used as additional research is needed.
 
@@ -173,7 +173,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -198,8 +198,41 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-Every claim must have at least one citation to evidence the data in the claim. When two or more citations are needed to evidence a claim then a corresponding explanatory note should be entered in the :ref:`public_notes:meta <unit-public-notes-meta>` field. This field is for the Universally Unique Identifier (UUID) for each citation, found in the :ref:`ref:source:access_point_id:admin` field in the Sources sheet. When multiple citations are needed every UUID should be semi-colon separated.
+Every claim must have at least one citation to evidence the data in the claim. When two or more citations are needed to evidence a claim then a corresponding explanatory note should be entered in the :ref:`public_notes:meta <unit-public-notes-meta>` field. This field is for the Universally Unique Identifier (UUID) for each citation, found in the :ref:`source:access_point_id:admin` field in the Sources sheet. When multiple citations are needed every UUID should be semi-colon separated.
 
+
+external_id
+===========
+
+Description
+~~~~~~~~~~~
+
+A number, UUID or other form of identification given to the unit by an external party.
+
+Attribute type
+~~~~~~~~~~~~~~
+
+Text string.
+
+Status
+~~~~~~
+
+This is a draft field.
+
+Key name
+~~~~~~~~
+
+n/a
+
+Example of use
+~~~~~~~~~~~~~~
+
+n/a
+
+Guidance on use
+~~~~~~~~~~~~~~~
+
+This field is intended to capture any external id given to a unit. 
 
 .. _unit-about-entity:
 
@@ -241,7 +274,7 @@ If a unit undergoes a change in name, that unit should be treated as a separate,
 
 .. admonition:: Example
 
-    A citation establishes that a :ref:`unit`, named the ``Tiger Forces`` in Syria were renamed the ``25 Anti-Terrorism Division`` in 2019. The division continued to serve with the same general functions as before, and continued to be commanded by the same person. However, because a citation clearly evidenced that there had been a change in the name of the :ref:`unit`, the ``25 Anti-Terrorism Division`` should be treated as a distinct :ref:`unit` with a separate ``about_entity:ref:claim`` from the ``Tiger Forces``.
+    A citation establishes that a :ref:`unit`, named the ``Tiger Forces`` in Syria was renamed the ``25 Anti-Terrorism Division`` in 2019. The division continued to serve with the same general functions as before, and continued to be commanded by the same person. However, because a citation clearly evidenced that there had been a change in the name of the :ref:`unit`, the ``25 Anti-Terrorism Division`` should be treated as a distinct :ref:`unit` with a separate ``about_entity:ref:claim`` from the ``Tiger Forces``.
 
 
 about_entity:name:qa
@@ -275,7 +308,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <unit-about-entity>` This field can be manually added by a researcher or automatically populated by the system after import. For a :ref:`unit` best practice is to use the :ref:`name:annotation <unit-name-annotation>` in this field.
+This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <unit-about-entity>`. This field can be manually added by a researcher or automatically populated by the system after import. For a :ref:`unit` best practice is to use the :ref:`name:annotation <unit-name-annotation>` in this field.
 
 .. _unit-name-annotation:
 
@@ -314,13 +347,13 @@ The Security Force Monitor strives to create a single canonical version of a uni
 
 .. admonition:: Example
 
-    ``3 Armoured Division`` would be the entry for :ref:`name:annotation <unit-name-annotation>`, rather than the shorter ``3 Division`` (which may have more citations) would only be used in :ref:`unit:names:assertion`.
+    There are 18 citations which reference a unit's name as ``3 Division`` and only two citations which call it ``3 Armoured Division``. Even though there are many more citations for ``3 Division``, the :ref:`name:annotation <unit-name-annotation>` should be ``3 Armoured Division``. The shorter ``3 Division`` would only be used in :ref:`unit:names:assertion`.
 
 Units have several unique characteristics that require additional and unit specific methodological guidance. Units in security forces are arranged in hierarchies and share similar names with their peer units. However, while citations may establish general guidance for how units of a certain type should be named, each individual unit may not have citations evidencing the "complete" or "canonical" name of the unit.
 
 .. admonition:: Example
 
-    ``Police Divisions`` are a class of police units in Nigeria established by law. There are over 1000 units of this type nationwide. However, each individual ``Police Division`` may not have a citation for their full, formal name. For example, a citation references the ``Achall Division`` police unit in Anambra State. There is no citation for the fuller, more formal ``Achalla Police Division``. In this case, and similar cases, the Monitor would create a claim with ``Achalla Police Division`` in the :ref:`name:annotation <unit-name-annotation>` with citation ``50a65841-b429-4e77-b7e4-ac937dd2ae72``. This citation was created to specifically note the name for the unit has been created by the Monitor. Best practice is to also include any citations that provide contextual information for the standardized name, as well as a :ref:`public_notes:meta <unit-public-notes-meta>`.
+    ``Police Divisions`` are a class of police units in Nigeria established by law. There are over 1000 units of this type nationwide. However, each individual ``Police Division`` may not have a citation for their full, formal name. For example, a citation references the ``Achalla Division`` police unit in Anambra State. There is no citation for the fuller, more formal ``Achalla Police Division``. In this case, and similar cases, the Monitor would create a claim with ``Achalla Police Division`` in the :ref:`name:annotation <unit-name-annotation>` with citation ``50a65841-b429-4e77-b7e4-ac937dd2ae72``. This citation was created to specifically note the name for the unit has been created by the Monitor. Best practice is to also include any citations that provide contextual information for the standardized name, as well as a :ref:`public_notes:meta <unit-public-notes-meta>`.
 
 As many units do have standardized names, the Monitor follows several "stylistic" naming conventions for the :ref:`name:annotation <unit-name-annotation>` field:
 
@@ -353,7 +386,7 @@ As many units do have standardized names, the Monitor follows several "stylistic
 .. admonition:: Distinguishing Units with Same Name
     
     In cases where multiple units have the same name the Monitor will distinguish them by adding unique identifying text in parentheses based on the unit's location or parent unit.
-    For example, there are multiple "Central Police Station" formations across Nigeria, some based in the same state. To better distinguish these are separate, distinct units the Monitor added information on where the units were located to the name field for instance ``Central Police Station (Awka, Anambra State)``. Another example is in Myanmar where there are multiple different units all called "1 Tactical Operations Command". To distinguish them the Monitor added the parent unit inside of parentheses for each tactical operations command, such as ``1 Tactical Operations Command (1 Military Operations Command)``.
+    For example, there are multiple "Central Police Station" formations across Nigeria, some based in the same state. To better distinguish that these are separate, distinct units the Monitor added information on where the units were located to the name field for instance ``Central Police Station (Awka, Anambra State)``. Another example is in Myanmar where there are multiple different units all called "1 Tactical Operations Command". To distinguish them the Monitor added the parent unit inside of parentheses for each tactical operations command, such as ``1 Tactical Operations Command (1 Military Operations Command)``.
 
 In some cases, we are aware that a unit exists because of what sources tell us about the general organizational structure. However, in some cases sources do not provide us with sufficient information to give these units a name, or to be precise about the nature of relationships between units. To resolve issues of this nature we use the concepts of "Unnamed" and "Unknown" units. We have written more about this in the Handbook page :ref:`Unknown and unnamed units`.
 
@@ -434,7 +467,7 @@ Units may have more than one classification. Usually this will be when a unit ca
 
 .. admonition:: Example
 
-    Units which are part of the army of a country may be coded as having a classification of ``Army`` as well as a classification of ``Military``, whereas units which are part of the navy of a country would have classifications of ``Navy`` and ``Military``. For both the army and navy unit their respective classifications are correct, the army and the navy are part of the military. Critically, this enables the Monitor or users of the Monitor's data to properly analyze allegations against "soldiers" and "members of the army" in the country. In the case of "soldiers" this analysis should include every unit with the classification of ``Military`` while if there is greater specificity of "members of the army" would mean excluding any unit with the classification of ``Navy`` and focusing only on those units with a classification of ``Army.``
+    Units which are part of the army of a country may be coded as having a classification of ``Army`` as well as a classification of ``Military``, whereas units which are part of the navy of a country would have classifications of ``Navy`` and ``Military``. For both the army and navy unit their respective classifications are correct, the army and the navy are part of the military. Critically, this enables the Monitor or users of the Monitor's data to properly analyze allegations against "soldiers" and "members of the army" in the country. If the allegations are made against "soldiers" then the analysis should include every unit with the classification of ``Military``. If the allegations are against "members of the army" then only those units with a classification of ``Army`` would be included in the analysis. Other units which are part of the ``Military``, such as naval units with classifications of ``Navy`` and ``Military``, would be excluded, since they do not have a classification of ``Army``.
 
 Every unit which has a "specific" classification should also have the "generic" classification as well.
 
@@ -442,7 +475,7 @@ Every unit which has a "specific" classification should also have the "generic" 
 
     Units that have an ``Army`` classification should also have a :ref:`unit:classifications:assertion` of ``Military``.
 
-Classifications are "taken on" to parent units or the :ref:`relation:related_unit:refs:assertion` units, meaning that a :ref:`unit` should have all of the :ref:`unit:classifications:assertion` of any subordinate :ref:`unit`. For example, the :ref:`unit` representing the head of state or head of government which acts as commander-in-chief of the armed forces would have a :ref:`unit:classifications:assertion` of ``Military``, among others. See the section :ref:`Superior Units Taking On Positionings and Classifications of Subordinates` for more guidance.
+Generally, classifications are "taken on by" superior units or the :ref:`relation:related_unit:refs:assertion` units, meaning that a :ref:`unit` should have all of the :ref:`unit:classifications:assertion` of any subordinate :ref:`unit`. For example, the :ref:`unit` representing the head of state or head of government which acts as commander-in-chief of the armed forces would have a :ref:`unit:classifications:assertion` of ``Military``, among others. See the section :ref:`Superior Units Taking On Positionings and Classifications of Subordinates` for more guidance.
 
 
 country:annotation
@@ -451,7 +484,7 @@ country:annotation
 Description
 ~~~~~~~~~~~
 
-Associated country of the unit used for grouping claims.
+Associated country of the unit, used for grouping claims.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -461,7 +494,7 @@ Text, controlled vocabulary.
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -631,7 +664,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -655,7 +688,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -665,7 +698,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

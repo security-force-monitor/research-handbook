@@ -168,7 +168,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -194,6 +194,39 @@ Guidance on use
 ~~~~~~~~~~~~~~~
 
 Every claim must have at least one citation to evidence the data in the claim. When two or more citations are needed to evidence a claim then a corresponding explanatory note should be entered in the :ref:`public_notes:meta <person-public-notes>` field. This field is for the Universally Unique Identifier (UUID) for each citation, found in the :ref:`source:access_point_id:admin` field in the Sources sheet. When multiple citations are needed every UUID should be semi-colon separated.
+
+external_id
+===========
+
+Description
+~~~~~~~~~~~
+
+A number, UUID or other form of identification given to the person by an external party.
+
+Attribute type
+~~~~~~~~~~~~~~
+
+Text string.
+
+Status
+~~~~~~
+
+This is a draft field.
+
+Key name
+~~~~~~~~
+
+n/a
+
+Example of use
+~~~~~~~~~~~~~~
+
+n/a
+
+Guidance on use
+~~~~~~~~~~~~~~~
+
+This field is intended to capture any external id given to a person.
 
 .. _person-about-entity:
 
@@ -266,7 +299,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <person-about-entity>`` which combines the various elements of the claim into a single text field. This field can be manually added by a researcher or automatically populated by the system after import. For a :ref:`person` best practice is to use the :ref:`name:annotation <person-name-annotation>` in this field.
+This field provides a human readable counterpart to the :ref:`about_entity:ref:claim <person-about-entity>` which combines the various elements of the claim into a single text field. This field can be manually added by a researcher or automatically populated by the system after import. For a :ref:`person` best practice is to use the :ref:`name:annotation <person-name-annotation>` in this field.
 
 
 .. _person-name-annotation:
@@ -304,7 +337,7 @@ Guidance on use
 
 As with all annotation fields, this field is the singular display name for the entity. For a :ref:`person` this field is only used if the citation evidences the fullest name of a person, which is defined as the name with the highest number of characters. Ranks, titles, or positions held should not be entered in this field as they are captured in other fields.
 
-This field can be dynamic and change with ongoing research. For example, a researcher investigating Myanmar may first come across citation ``9f01b1c1-563f-4b40-a534-b91c7e1a5062`` for the :ref:`person` of ``Zeya Aung`` (a name which has nine characters). This would be entered in :ref:`name:annotation <person-name-annotation>`. Next, they may come across another citation ``4c0aaa5d-a147-4f1c-91d8-46d005be1a04`` that evidences the same :ref:`person` but gives a name of ``Zayar Aung`` (with 10 characters). This longer which would be entered in :ref:`name:annotation <person-name-annotation>`. ``Zeya Aung`` in the previous entry tied to citation ``9f01b1c1-563f-4b40-a534-b91c7e1a5062`` would now be entered only in :ref`person:names:assertion`, and the :ref:`name:annotation <person-name-annotation>` for that entry would be cleared. Finally, the researcher may come across citation ``c0b4b224-6432-45a5-854d-148d76af0ffa`` which would evidence the name of ``Zeyar Aung`` (with 10 characters). As there are two names, both with 10 characters each, the researcher would use the agreement of the name starting with "Zeya" to evidence ``Zeyar Aung`` as the :ref:`name:annotation <person-name-annotation>`, and ``Zayar Aung`` in the previous entry tied to citation ``4c0aaa5d-a147-4f1c-91d8-46d005be1a04`` would be cleared.
+This field can be dynamic and change with ongoing research. For example, a researcher investigating Myanmar may first come across citation ``9f01b1c1-563f-4b40-a534-b91c7e1a5062`` for the :ref:`person` of ``Zeya Aung`` (a name which has nine characters). This would be entered in :ref:`name:annotation <person-name-annotation>`. Next, they may come across another citation ``4c0aaa5d-a147-4f1c-91d8-46d005be1a04`` that evidences the same :ref:`person` but gives a name of ``Zayar Aung`` (with 10 characters). This longer name would be entered in :ref:`name:annotation <person-name-annotation>`. ``Zeya Aung`` in the previous entry tied to citation ``9f01b1c1-563f-4b40-a534-b91c7e1a5062`` would now be entered only in :ref:`person:names:assertion`, and the :ref:`name:annotation <person-name-annotation>` for that entry would be cleared. Finally, the researcher may come across citation ``c0b4b224-6432-45a5-854d-148d76af0ffa`` which would evidence the name of ``Zeyar Aung`` (with 10 characters). As there are two names, both with 10 characters each, the researcher would use the agreement of the name starting with "Zeya" to evidence ``Zeyar Aung`` as the :ref:`name:annotation <person-name-annotation>`, and ``Zayar Aung`` in the previous entry tied to citation ``4c0aaa5d-a147-4f1c-91d8-46d005be1a04`` would be cleared.
 
 Occasionally there are two people who may be the same :ref:`person` due to a near or exact match of names, and lack of any conflicting information (such as :ref:`postings`, dates of birth or death, or any other career or biographical information), but no citations have been found to confirm they are the same :ref:`person`. In these cases the symbol ‡ can be applied after the last character in their :ref:`name:annotation <person-name-annotation>` to help visually identify them in their display name. A corresponding :ref:`public_notes:meta <person-public-notes>` should be entered to explain why the symbol ‡ has been used.
 
@@ -378,7 +411,7 @@ Guidance on use
 
 This attribute is used to capture data about the gender of a person, as determined only by the pronouns ("her", "she", "his", "him", etc.) used in any available textual sources about this person. Data entry based on these pronouns is based on the coding of pronouns as "masculine" for ``male`` and "feminine" for ``female`` from `Global Affairs at UC Davis <https://globalaffairs.ucdavis.edu/iae/graduate/language-tips/pronouns-and-gender>`_. We do not infer a person's gender from their name or images of them. 
 
-Echoing the definition used in the `FOAF standard <http://xmlns.com/foaf/spec/#term_gender>`_, the :ref:`person:genders:assertion` attribute is not intended to capture the full range of possible biological, social and sexual associated with the word "gender". This attribute open to include alternatives that are expressed within the available sources about a person.
+Echoing the definition used in the `FOAF standard <http://xmlns.com/foaf/spec/#term_gender>`_, the :ref:`person:genders:assertion` attribute is not intended to capture the full range of possible biological, social and sexual associations with the word "gender". This attribute is open to include alternatives that are expressed within the available sources about a person.
 
 Where the sources contain no textual indication about the person's gender, the attribute should be left blank.
 
@@ -415,7 +448,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This attribute is used to record the name of the online platform of service on which a person holds an account. The name is chosen from a list of available platforms and services, which will be updated as required. Where a person has more than one account, on the same or different platforms, a new claim should be created.
+This attribute is used to record the name of the online platform or service on which a person holds an account. The name is chosen from a list of available platforms and services, which will be updated as required. Where a person has more than one account, on the same or different platforms, a new claim should be created.
 
 
 person:account_id:assertion
@@ -492,7 +525,7 @@ country:annotation
 Description
 ~~~~~~~~~~~
 
-Country person is associated with for grouping claims.
+Country the person is associated with, used for grouping claims.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -502,7 +535,7 @@ Text, controlled vocabulary
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -672,7 +705,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -696,7 +729,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -706,7 +739,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

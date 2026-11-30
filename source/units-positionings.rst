@@ -3,7 +3,7 @@ Positioning
 
 The :ref:`positioning` claim describes the geographic footprint of a specific unit. This includes the ``site`` or base of a unit, as well as the areas of operation (``aoo``) of a :ref:`unit`.
 
-Every :ref:`positioning` should be "taken on" to parent units or the :ref:`relation:related_unit:refs:assertion` units, which have a :ref:`relation` that overlaps any :ref:`positioning` claim for any subordinate :ref:`unit`.
+Generally, every :ref:`positioning` should be "taken on by" superior units or the :ref:`relation:related_unit:refs:assertion` units, which have a :ref:`relation` that overlaps any :ref:`positioning` claim for any subordinate :ref:`unit`. See :ref:`Superior Units Taking On Positionings and Classifications of Subordinates` for a fuller discussion of this concept.
 
 .. admonition:: Example
 
@@ -11,7 +11,7 @@ Every :ref:`positioning` should be "taken on" to parent units or the :ref:`relat
 
 See the section :ref:`Superior Units Taking On Positionings and Classifications of Subordinates` for more guidance.
 
-Often citation will evidence a :ref:`positioning` claim for an administrative area that includes smaller administrative areas. In these cases the researcher should enter claims for all possible administrative areas to capture the full claim being made in the citation.
+Often citations will evidence a :ref:`positioning` claim for an administrative area that includes smaller administrative areas. In these cases the researcher should enter claims for all possible administrative areas to capture the full claim being made in the citation.
 
 .. admonition:: Example
 
@@ -109,7 +109,7 @@ Claims are marked ``accepted`` when all the data can be entered in accordance wi
 
 .. admonition:: Example
 
-    Citations reference a unit ``757 Light Infantry Battalion`` in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this :ref:`unit`. Further citations establish the general practice for numbering army units which provides further evidence that no such battalion exists. Any :ref:`positioning` claims related to the ``757 Light Infantry Battalion`` should still be entered into the dataset, flagged with :ref:`status:meta <positioning-status-meta>` of the ``conflict``, and have the status fully explained in a :ref:`public_notes:meta <positionings-public-notes>`.
+    Citations reference a unit ``757 Light Infantry Battalion`` in 2008 and again in 2019 as part of the Myanmar Army. This conflicts with other citations before and after these dates which list all light infantry battalions of the army and do not include this :ref:`unit`. Further citations establish the general practice for numbering army units which provides further evidence that no such battalion exists. Any :ref:`positioning` claims related to the ``757 Light Infantry Battalion`` should still be entered into the dataset, flagged with :ref:`status:meta <positioning-status-meta>` ``conflict``, and have the status fully explained in a :ref:`public_notes:meta <positionings-public-notes>`.
 
 If the data itself cannot be brought into the SFM standard the flag ``issue`` should be used. Finally, if the current citations cannot establish whether a claim should be flagged as ``accepted`` or ``conflict`` then the flag ``work_needed`` should be used as additional research is needed.
 
@@ -188,7 +188,7 @@ citation:refs:claim
 Description
 ~~~~~~~~~~~
 
-Field unique 32 character code assigned to citation(s) evidencing the claim.
+A unique 32 character code assigned to citation(s) evidencing the claim.
 
 Attribute type
 ~~~~~~~~~~~~~~
@@ -324,7 +324,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-The UUID entered into :ref:`positioning:unit:refs:assertion` must match the :ref:`about_entity:ref:claim <positioning-about-entity>` of a :ref:`unit` that already exists within the dataset.
+The UUID entered into :ref:`positioning:unit:refs:assertion` must match the :ref:`about_entity:ref:claim <unit-about-entity>` of a :ref:`unit` that already exists within the dataset.
 
 
 positioning:unit:names:qa
@@ -348,7 +348,7 @@ This attribute is optional
 Key name
 ~~~~~~~~
 
-``:assertion/positioning:unit:refs``
+n/a
 
 Example of use
 ~~~~~~~~~~~~~~
@@ -358,7 +358,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-This is human readable name for the :ref:`unit` with the :ref:`positioning`. The field can be manually entered or automatically populated by the system. Best practice for this field is to use the :ref:`name:annotation <unit-name-annotation>` for the :ref:`unit`.
+This is a human readable name for the :ref:`unit` with the :ref:`positioning`. The field can be manually entered or automatically populated by the system. Best practice for this field is to use the :ref:`name:annotation <unit-name-annotation>` for the :ref:`unit`.
 
 
 positioning:types:assertion
@@ -377,7 +377,7 @@ String selected from controlled list
 Status
 ~~~~~~
 
-This attribute is optional
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -395,7 +395,13 @@ Guidance on use
 This field defines the relationship between a unit and a :ref:`location`. The Staff Researcher must choose one of the two options below:
 
  - ``site``: the :ref:`location` describes a "site" at which the unit is based.
- - ``aoo``: the :ref:`location` in describes a place (usually an administrative area), where the unit is known to have conducted operations or has territorial jurisdiction. When the ``aoo`` is a specific point, such as an intersection or a town (villages, towns and other populated places are usually represented as a point in most gazeeters), then the smallest/lowest level encompassing administrative area should also be entered as a separate claim using the same citation. This is done to capture that when a :ref:`unit` is reported to have conducted an operation in a specific place (represented by a point or small polygon), by its very nature was operating the area around the point or small polygon. If the :ref:`location` is drawn from UN Office for the Coordination of Humanitarian Affairs (OCHA) the researcher should use a :ref:`location` with a :ref:`location:admin_level:qa` of ``3`` of ``4``. OpenStreetMaps has much more variance in administrative levels for countries, so if the :ref:`location` is drawn from OpenStreetMaps then the researcher would usually use a :ref:`location` with a :ref:`location:admin_level:qa` of ``6`` or lower.
+ - ``aoo``: the :ref:`location` describes a place (usually an administrative area), where the unit is known to have conducted operations or has territorial jurisdiction. When the ``aoo`` is a specific point, such as an intersection or a town (villages, towns and other populated places are usually represented as a point in most gazetteers), then the smallest/lowest level encompassing administrative area should also be entered as a separate claim using the same citation. This is done to capture that when a :ref:`unit` is reported to have conducted an operation in a specific place (represented by a point or small polygon), such an operation, by its very nature, means operating in the area around the "point" of the town or village. 
+
+The specifics of this "smallest/lowest level encompassing administrative area" vary from country to country. Generally, the following should be used:
+
+ - :ref:`location:admin_level:qa` of ``3`` or ``4`` if :ref:`location` is drawn from UN Office for the Coordination of Humanitarian Affairs (OCHA). This means the :ref:`origin:location` would be ``ocha``.
+ - :ref:`location:admin_level:qa` of ``6`` or lower if :ref:`location` is drawn from OpenStreetMap (OSM). This means the :ref:`origin:location` would be ``osm``.
+
 
 
 positioning:base_names:assertion
@@ -414,7 +420,7 @@ String
 Status
 ~~~~~~
 
-This attribute is optional
+This attribute is optional.
 
 Key name
 ~~~~~~~~
@@ -429,7 +435,7 @@ Example of use
 Guidance on use
 ~~~~~~~~~~~~~~~
 
-The :ref:`positioning:base_names:assertion` attribute adds unit-specific context about a Location. This field is used to record data about units that are located in a distinctively-named building or complex which is not found in the gazeteer, or otherwise cannot be represented as a geographic datapoint.
+The :ref:`positioning:base_names:assertion` attribute adds unit-specific context about a Location. This field is used to record data about units that are located in a distinctively-named building or complex which is not found in the gazetteer, or otherwise cannot be represented as a geographic datapoint.
 
 
 .. admonition:: Example
@@ -455,7 +461,7 @@ String in UUID format for the :ref:`location` selected from :ref:`id:entity` in 
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -500,7 +506,7 @@ This attribute is optional
 Key name
 ~~~~~~~~
 
-``:assertion/positioning:location:refs``
+n/a
 
 Example of use
 ~~~~~~~~~~~~~~
@@ -665,7 +671,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~
@@ -689,7 +695,7 @@ ending:range
 Description
 ~~~~~~~~~~~
 
-Flag for if last date in range is the start date or not.
+Flag for if last date in range is the end date or not.
 
 Type of attribute
 ~~~~~~~~~~~~~~~~~
@@ -699,7 +705,7 @@ Y/N boolean
 Status
 ~~~~~~
 
-This attribute is optional.
+This attribute is required.
 
 Key name
 ~~~~~~~~

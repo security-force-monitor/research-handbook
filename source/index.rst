@@ -1,6 +1,6 @@
 Security Force Monitor: Research Handbook
 =========================================
-
+ 
 About Security Force Monitor
 ============================
 
@@ -12,9 +12,13 @@ Through extensive analysis of public records, we map the chain of command to est
 
 Translating public information into structured data is foundational to our work and creates the ability to do this analysis.
 
-This Research Handbook details our Linkage Chain data model and the methodology that guides the process of finding and structuring information into the Linkage Chain data model.
+This Research Handbook details our Linkage and Chain of Command data model and the methodology that guides the process of finding and structuring information into the Linkage and Chain of Command data model.
 
 `More information about Security Force Monitor <https://securityforcemonitor.org>`__ can be found on our organizational website.
+
+.. warning::
+
+   This version of the Research Handbook has draft translations for Arabic, Burmese, Filipino, French, Korean, Portuguese, Spanish, and Ukrainian. All of the translations are accessible in the flyout menu. These translations are not final, nor complete. Funding is being sought to allow for full, professional translations.
 
 
 Table of Contents
@@ -22,7 +26,7 @@ Table of Contents
 
 
 .. toctree::
-   :caption: Our approach
+   :caption: Our Methodology
    :maxdepth: 2
    
    our-general-data-model
@@ -39,16 +43,16 @@ Table of Contents
    :maxdepth: 2
 
    source-citation-publication-overview
-   source-publication-specific   
-   source-source-specific
-   source-citation-specific
+   source-publication-attributes 
+   source-source-attributes
+   source-citation-attributes
 
 .. toctree::
    :caption: Locations
    :maxdepth: 2
 
    locations-overview
-   locations-specific
+   locations-attributes
 
 .. toctree::
    :caption: Units
@@ -79,14 +83,14 @@ Table of Contents
    :maxdepth: 2
 
    trainings-overview
-   trainings-specific
+   trainings-attributes
 
 .. toctree::
    :caption: Materiel (Draft)
    :maxdepth: 2
 
    materiel-overview
-   materiel-identity
+   materiel-attributes
    materiel-component
    materiel-equipment
 
@@ -110,7 +114,9 @@ Copyright and license
 
 The Security Force Monitor Research Handbook is licensed under a `Creative Commons Attribution 4.0 International License <https://creativecommons.org/licenses/by/4.0/>`__. You are free to copy, share and adapt all or any part of this handbook, but you must give appropriate credit to Security Force Monitor.
 
-.. figure:: https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg
-   :alt: License: CC BY 4.0
+.. only:: html
+
+   .. image:: https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg
+      :target: https://creativecommons.org/licenses/by/4.0/
 
    License: CC BY 4.0

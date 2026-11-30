@@ -6,13 +6,13 @@ Establishing Contiguous or Non-Contiguous Claims
    To learn more about the fundamentals of dates and timelines in Security Force Monitor's approach read :ref:`How Dates Work` first.
 
 
-Answering the question “who was where when?” is central for investigations into allegations of human rights abuse(s). Because of this perhaps one of the most defining, and complicating, features of the Security Force Monitor’s data is that almost everything we research is connected to time including:
+Answering the question “who was where when?” is central for investigations into allegations of human rights violations. Because of this perhaps one of the most defining, and complicating, features of the Security Force Monitor’s data is that almost everything we research is connected to time including:
 
 -  Existence of units
--  Parent relationships between units
+-  Relationships between units
 -  Location of units
 -  Areas of operation for units
--  Membership/participation of units of in multi-unit operations
+-  Membership/participation of units in multi-unit operations
 -  Positions held by people
 
 While attaching time to data points aids our mission to support human rights investigations and advocacy, it raises methodological challenges and questions such as:
@@ -21,7 +21,7 @@ While attaching time to data points aids our mission to support human rights inv
 -  How the Monitor handles gaps in the public record
 -  Questions analysts run through while reviewing time based information
 
-In an ideal world the Monitor would have a source from every day of the year stating where a unit was located or conducting operations. Barring that, having multiple sources regularly making statements like “since X date this unit has been based in this city” would be tremendously helpful. Unfortunately, neither scenario currently occurs, or is likely to occur in the near future, making it necessary to develop a robust way of thinking through time.
+In an ideal world the Monitor would have a source from every day of the year stating where a unit was located or conducting operations. Barring that, having multiple sources regularly making statements like “since X date this unit has been based in this city” would be tremendously helpful. Unfortunately, that scenario almost never occurs, so we have to create a methodological framework for connecting (or not) claims from multiple different sources through time.
 
 Broadly speaking the Security Force Monitor uses agreement among sources to build up details on security force units and individuals. Most of the Monitor’s sources, like government press releases and newspaper articles, can be used to link a value, such as the location of a unit, to a specific date (usually the date of publication). As we collect more sources we need to determine what agreement among sources means for time based values, like the location of a unit.
 
@@ -43,15 +43,15 @@ Thus, whenever the Monitor gets a new source of information we have to decide wh
 -  Are there any other mitigating sources (i.e. major restructuring of the military, constitutional changes, etc.) which may impact the basing of the unit?
 -  Is more research needed before the Monitor can make any claim?
 
-An argument could be the Monitor should always make “separate claims” as that would be more faithful to the sources. However, the result likely mean an almost incomprehensible amount of detail in the records of people and units, which would obscure when changes really did occur, for instance when a person changed positions or a unit ends operations in an area. To some extent, our claim-based system (see :ref:`Claims with dates`) allows us to manage this complexity more easily. It gives us the ability to check specific underlying dates and data points, to plot timelines that have both claimed and inferred date ranges, and to make choices about continuity as described in this article.
+An argument could be made that the Monitor should always make “separate claims” as that would be more faithful to the sources. However, the result would likely mean an almost incomprehensible amount of detail in the records of people and units, which would obscure when changes really did occur, for instance when a person changed positions or a unit ends operations in an area. To some extent, our claim-based system (see :ref:`How Dates Work`) allows us to manage this complexity more easily. It gives us the ability to check specific underlying dates and data points, to plot timelines that have both claimed and inferred date ranges, and to make choices about continuity as described in this article.
 
-Time is a constant challenge, but given that is a key element in identifying perpetrators of human rights abuses it is necessary to get it right.
+Time is a constant challenge, but given that it is a key element in identifying perpetrators of human rights abuses it is necessary to get it right.
 
 
 Positionings
 ************
 
-Each :ref:`positioning` is always treated as a contiguous, meaning it has the same UUID, unless citations establish it is non-contiguous. 
+Each :ref:`positioning` is always treated as contiguous, meaning it has the same UUID, unless citations establish it is non-contiguous. 
 
 A :ref:`positioning` should always be given the same UUID if there is an overlap or if the time-ranges of two or more citations fall within 1 day of each other. 
 
@@ -79,7 +79,7 @@ A :ref:`unit` may have multiple, overlapping relations.
 
 .. admonition:: Example
 
-    Citations establish that regional military commands in the Myanmar Army control units that operate in their area of operations. Citations establish through time that the ``290 Infantry Battalion`` is under command of the ``Northeastern Regional Military Command`` and also based in areas under ``Northeastern Regional Military Command`` through time. Combined these citations evidence a contiguous :ref:`relation` between the battalion and ultimately the ``Northeastern Regional Military Command``. Other citations, however, evidence the battalion also operated in areas controlled by different regional military commands. These establish additional relations for the battalion during the time ranges it was operating in areas under the ``Eastern Central Regional Military Command``, ``Northern Regional Military Command``, ``Southeastern Regional Military Command`` or ``Triangle Regional Military Command``.
+    Citations establish that regional military commands in the Myanmar Army control units that operate in their area of operations. Citations establish through time that the ``290 Infantry Battalion`` is under command of the ``Northeastern Regional Military Command`` and also based in areas under ``Northeastern Regional Military Command`` through time. Combined these citations evidence a contiguous :ref:`relation` between the battalion and ultimately the ``Northeastern Regional Military Command``. Other citations, however, evidence the battalion also operated in areas controlled by different regional military commands. This is a common practice where some soldiers from the battalion would be deployed for operations in different areas, while some other soldiers would remain at their "home" base under the ``Northeastern Regional Military Command``. As a result the battalion maintains its :ref:`relation` to the ``Northeastern Regional Military Command`` through time, while having parallel relations during the time ranges it was operating in areas under the ``Eastern Central Regional Military Command``, ``Northern Regional Military Command``, ``Southeastern Regional Military Command`` or ``Triangle Regional Military Command``. As a result, at different points in time the battalion falls under the command of two or more regional military commands simultaneously.
 
 
 Postings
@@ -93,8 +93,14 @@ For each :ref:`person` their :ref:`posting` is always treated as contiguous, mea
 
     Citations establish that on ``2010-08-27`` ``Hla Min`` stopped being commander of the ``Southern Regional Military Command`` and became commander of the ``3 Bureau of Special Operations``. One citation also evidences his being commander of the ``3 Bureau of Special Operations`` on ``2011-07-05`` and another citation states he retired as commander of the ``3 Bureau of Special Operations`` on ``2015-08-10``. All three of these claims are treated as evidencing the same :ref:`posting`. In contrast, the ``2011-07-05`` citation also establishes that ``Hla Min`` once again became commander of the ``Southern Regional Military Command`` on a temporary basis as its commander was removed. This :ref:`posting` as commander of the ``Southern Regional Military Command`` is treated as a separate :ref:`posting` with a different UUID as the previous :ref:`posting` held on ``2010-08-27``.
 
-Determining whether one person held multiple postings is based on some match of postings among different citations.
+A :ref:`person` from one citation is never assumed to be the same :ref:`person` from another citation based on an exact or near match of their name. Instead the :ref:`posting` is used to determine whether two people with the same or similar names are the same :ref:`person`.
 
 .. admonition:: Example
 
-    If citation stated ``John Alfred Smith`` was commander of ``Police Station 1`` and another citation stated ``J. Smith`` was commander of ``Police Station 3`` there would be no match and these should be coded as two separate people each with their own :ref:`about_entity:ref:claim <person-about-entity>`. If a third citation stated that during the career of ``John Smith`` he was commander of ``Police Station 1``, ``Police station 15`` and ``Police Station 3`` then all of these would be treated as the same person given the match of at least one :ref:`posting` across all citations and the similar names of the person in each citation.
+   A citation states ``John Alfred Smith`` was commander of ``Police Station 1`` and another states ``John Smith`` was the commander of ``Police Station 1``. These would be treated as the same :ref:`person` with the same :ref:`posting` since they are both posted to the same :ref:`unit` with the same :ref:`posting:roles:assertion`. However, if one citation stated ``John Alfred Smith`` was the commander of ``Police Station 2`` they would not be treated as the same :ref:`person` as the ``John Alfred Smith`` who was commander of ``Police Station 1`` since the units are different.
+
+Determining whether one :ref:`person` held multiple postings is based on some match of postings among different citations.
+
+.. admonition:: Example
+
+   For example, if one citation stated ``John Alfred Smith`` was commander of ``Police Station 1`` and another citation stated ``J. Smith`` was commander of ``Police Station 3`` there would be no match and these should be coded as two separate people each with their own :ref:`about_entity:ref:claim <person-about-entity>`. If then a third citation stated that during the career of ``John Smith`` he was commander of ``Police Station 1``, ``Police station 15`` and ``Police Station 3`` then all of these would be treated as the same person given the match of at least one :ref:`posting` across all citations and the similar names of the person in each citation.
