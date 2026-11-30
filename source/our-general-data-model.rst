@@ -3,7 +3,7 @@ Linkage and Chain of Command Data Model
 
 Security Force Monitor investigates the conduct of security and defense forces around the world. We reconstruct their organizational structure, command personnel and chain of command, geographic footprint, and allegations of their involvement in committing human rights violations and violations of international criminal law. Further, we research the training and assistance that security and defense units have received from external security actors like the United States of America, the European Union, the United Nations, and through bilateral agreements with other states. All our information is drawn from publicly available sources, nearly all of which are online.
 
-.. figure:: _static/link_chain_data_model_0.5.png
+.. figure:: _static/linkage_chain_of_command_data_model_3.0.png
    :width: 100%
    :figwidth: 100%
    :align: center
