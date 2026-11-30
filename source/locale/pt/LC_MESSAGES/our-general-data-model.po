@@ -28,7 +28,7 @@ msgid "Chart from the Security Force Monitor Research Handbook that describes th
 msgstr ""
 
 #: ../../source/our-general-data-model.rst:0
-msgid ".. image:: _static/link_chain_data_model_0.5.png"
+msgid ".. image:: _static/linkage_chain_of_command_data_model_3.0.png"
 msgstr ""
 
 #: ../../source/our-general-data-model.rst:17
