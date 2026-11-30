@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../source/our-general-data-model.rst:0
 msgid ".. image:: _static/link_chain_data_model_0.5.png"
-msgstr ""
+msgstr ".. image:: _static/linkage_chain_of_command_data_model_my_3.0.png"
 
 #: ../../source/our-general-data-model.rst:17
 msgid "We use the Linkage and Chain of Command data model described in the above illustration to structure and organize the information we collect during the course of our research. It describes relationships between different \"claims\", which are logical groupings of data about a specific subject. For example, the :ref:`positioning` claim is where we store data about the geographic footprint of a :ref:`unit`, or the link between a :ref:`unit` and a :ref:`location` in time; cumulatively, all of the :ref:`positioning` claims describe the geographic presence of security forces across an entire country through time."
