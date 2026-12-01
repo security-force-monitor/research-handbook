@@ -17,7 +17,7 @@ msgstr ""
 
 #: ../../source/index.rst:28
 msgid "Our Methodology"
-msgstr ""
+msgstr "Наша методологія"
 
 #: ../../source/index.rst:41
 msgid "Sources and citations"

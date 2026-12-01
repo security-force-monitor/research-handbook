@@ -17,7 +17,7 @@ msgstr ""
 
 #: ../../source/index.rst:28
 msgid "Our Methodology"
-msgstr ""
+msgstr "Nuestra metodología"
 
 #: ../../source/index.rst:41
 msgid "Sources and citations"
@@ -73,7 +73,7 @@ msgstr "Traducir información pública a datos estructurados es fundamental para
 
 #: ../../source/index.rst:15
 msgid "This Research Handbook details our Linkage and Chain of Command data model and the methodology that guides the process of finding and structuring information into the Linkage and Chain of Command data model."
-msgstr ""
+msgstr "Este manual de investigación detalla nuestro modelo de datos de Vínculos y Cadena de Mando, así como la metodología que orienta el proceso de búsqueda y estructuración de información dentro de dicho modelo."
 
 #: ../../source/index.rst:17
 msgid "`More information about Security Force Monitor <https://securityforcemonitor.org>`__ can be found on our organizational website."
