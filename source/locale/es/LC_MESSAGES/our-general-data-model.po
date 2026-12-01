@@ -17,7 +17,7 @@ msgstr ""
 
 #: ../../source/our-general-data-model.rst:2
 msgid "Linkage and Chain of Command Data Model"
-msgstr ""
+msgstr "Modelo de datos de vinculación y cadena de mando"
 
 #: ../../source/our-general-data-model.rst:4
 msgid "Security Force Monitor investigates the conduct of security and defense forces around the world. We reconstruct their organizational structure, command personnel and chain of command, geographic footprint, and allegations of their involvement in committing human rights violations and violations of international criminal law. Further, we research the training and assistance that security and defense units have received from external security actors like the United States of America, the European Union, the United Nations, and through bilateral agreements with other states. All our information is drawn from publicly available sources, nearly all of which are online."
@@ -25,7 +25,7 @@ msgstr "Security Force Monitor investiga la actuación de las fuerzas de segurid
 
 #: ../../source/our-general-data-model.rst:0
 msgid "Chart from the Security Force Monitor Research Handbook that describes the Monitor's Linkage and Chain of Command data model, including the main entities it collects information about."
-msgstr ""
+msgstr "Gráfico del manual de investigación de Security Force Monitor que describe el modelo de datos de vínculos y cadena de mando de Monitor, incluidas las entidades principales sobre las cuales recopila información."
 
 #: ../../source/our-general-data-model.rst:0
 msgid ".. image:: _static/linkage_chain_of_command_data_model_3.0.png"
