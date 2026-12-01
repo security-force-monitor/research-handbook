@@ -17,27 +17,27 @@ msgstr ""
 
 #: ../../source/index.rst:28
 msgid "Our Methodology"
-msgstr ""
+msgstr "Notre méthodologie"
 
 #: ../../source/index.rst:41
 msgid "Sources and citations"
-msgstr ""
+msgstr "Sources et références"
 
 #: ../../source/index.rst:50
 msgid "Locations"
-msgstr ""
+msgstr "Lieux"
 
 #: ../../source/index.rst:57
 msgid "Units"
-msgstr ""
+msgstr "Unités"
 
 #: ../../source/index.rst:66
 msgid "Persons"
-msgstr ""
+msgstr "Personnes"
 
 #: ../../source/index.rst:74
 msgid "Incidents"
-msgstr ""
+msgstr "Incidents"
 
 #: ../../source/index.rst:81
 msgid "Trainings (Draft)"
